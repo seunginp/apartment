@@ -1,0 +1,12 @@
+# Excel / Office temporary lock files
+~$*
+*.tmp
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local env / secrets
+.env
+*.local
