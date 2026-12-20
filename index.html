@@ -440,7 +440,7 @@
         </div>
       </div>
 
-      <div class="setup-overlay" id="setup-overlay">
+      <div class="setup-overlay hidden" id="setup-overlay">
         <div class="setup-card">
           <h2><span class="kakao-badge">Kakao Map</span> 무료 API 키 연결</h2>
           <p style="font-size:13px; color:#4b5563; margin:0;">
@@ -884,7 +884,7 @@ render(false);
 
 const DEFAULT_KAKAO_KEY = '0585a30bc63cfaa7b21f51c550de55d5';
 const urlKey = new URLSearchParams(location.search).get('key');
-const activeKey = urlKey || localStorage.getItem('kakao_js_key') || DEFAULT_KAKAO_KEY;
+const activeKey = urlKey || DEFAULT_KAKAO_KEY || localStorage.getItem('kakao_js_key');
 if (urlKey) localStorage.setItem('kakao_js_key', urlKey);
 if (activeKey && location.protocol !== 'file:') {
   loadKakao(activeKey);
