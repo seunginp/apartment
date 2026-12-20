@@ -882,8 +882,9 @@ document.getElementById('sel-maxprice').addEventListener('change', e => { state.
 initRegionChips();
 render(false);
 
+const DEFAULT_KAKAO_KEY = '0585a30bc63cfaa7b21f51c550de55d5';
 const urlKey = new URLSearchParams(location.search).get('key');
-const activeKey = urlKey || localStorage.getItem('kakao_js_key');
+const activeKey = urlKey || localStorage.getItem('kakao_js_key') || DEFAULT_KAKAO_KEY;
 if (urlKey) localStorage.setItem('kakao_js_key', urlKey);
 if (activeKey && location.protocol !== 'file:') {
   loadKakao(activeKey);
